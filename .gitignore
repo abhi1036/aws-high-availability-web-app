@@ -1,0 +1,18 @@
+# AWS credentials and private keys
+*.pem
+*.key
+.aws/
+credentials
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs
+*.log

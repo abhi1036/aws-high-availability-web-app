@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopKart | Load Balancer Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">ShopKart</span>
+      <span class="brand-tag">Marketplace demo</span>
+    </div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search for products, brands and more" aria-label="Search products">
+      <button id="searchBtn" type="button">Search</button>
+    </div>
+    <div class="header-actions">
+      <button class="login-btn" type="button">Login</button>
+      <button class="cart-btn" type="button">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <nav class="category-nav" aria-label="Categories">
+    <a href="#products" data-category="all">All</a>
+    <a href="#products" data-category="electronics">Electronics</a>
+    <a href="#products" data-category="fashion">Fashion</a>
+    <a href="#products" data-category="home">Home</a>
+    <a href="#products" data-category="appliances">Appliances</a>
+    <a href="#products" data-category="sports">Sports</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE BIG SAVINGS EVENT</p>
+        <h1>Deals that make<br>every day better.</h1>
+        <p>Discover everyday essentials, electronics and more.</p>
+        <a class="hero-cta" href="#products">Explore deals</a>
+      </div>
+      <div class="hero-art">
+        <div class="sale-sticker">SALE<br><strong>UP TO 60% OFF</strong></div>
+        <div class="art-card art-card-one"><span>TECH</span><strong>Smart<br>upgrade</strong></div>
+        <div class="art-card art-card-two"><span>STYLE</span><strong>Fresh<br>looks</strong></div>
+        <div class="art-card art-card-three"><span>HOME</span><strong>Make it<br>yours</strong></div>
+      </div>
+    </section>
+
+    <section class="deal-strip">
+      <div><strong>Fast delivery</strong><span>Convenient doorstep delivery</span></div>
+      <div><strong>Great prices</strong><span>Deals across popular categories</span></div>
+      <div><strong>Easy returns</strong><span>Shop with confidence</span></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">CURATED FOR YOU</p>
+          <h2>Top picks today</h2>
+        </div>
+        <span id="resultCount" class="result-count">6 products</span>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product" data-category="electronics" data-name="wireless headphones audio">
+          <div class="product-visual visual-headphones"><div class="headphone-shape"></div></div>
+          <p class="product-category">Electronics</p><h3>Wireless Headphones</h3>
+          <p class="rating">4.4 ★ <span>• 1,240 ratings</span></p>
+          <div class="price"><strong>₹1,499</strong><del>₹3,999</del><span>62% off</span></div>
+          <button class="add-btn">Add to cart</button>
+        </article>
+        <article class="product" data-category="fashion" data-name="running shoes footwear sports">
+          <div class="product-visual visual-shoes"><div class="shoe-shape"></div></div>
+          <p class="product-category">Fashion</p><h3>Everyday Running Shoes</h3>
+          <p class="rating">4.2 ★ <span>• 860 ratings</span></p>
+          <div class="price"><strong>₹1,899</strong><del>₹4,499</del><span>57% off</span></div>
+          <button class="add-btn">Add to cart</button>
+        </article>
+        <article class="product" data-category="electronics" data-name="smartwatch watch fitness">
+          <div class="product-visual visual-watch"><div class="watch-shape"><span>10:08</span></div></div>
+          <p class="product-category">Electronics</p><h3>Smart Fitness Watch</h3>
+          <p class="rating">4.1 ★ <span>• 2,010 ratings</span></p>
+          <div class="price"><strong>₹2,299</strong><del>₹5,999</del><span>61% off</span></div>
+          <button class="add-btn">Add to cart</button>
+        </article>
+        <article class="product" data-category="home" data-name="lamp desk lighting home">
+          <div class="product-visual visual-lamp"><div class="lamp-shape"></div></div>
+          <p class="product-category">Home</p><h3>Minimal Desk Lamp</h3>
+          <p class="rating">4.3 ★ <span>• 530 ratings</span></p>
+          <div class="price"><strong>₹799</strong><del>₹1,599</del><span>50% off</span></div>
+          <button class="add-btn">Add to cart</button>
+        </article>
+        <article class="product" data-category="appliances" data-name="coffee maker kitchen appliance">
+          <div class="product-visual visual-coffee"><div class="coffee-shape"></div></div>
+          <p class="product-category">Appliances</p><h3>Compact Coffee Maker</h3>
+          <p class="rating">4.0 ★ <span>• 390 ratings</span></p>
+          <div class="price"><strong>₹2,499</strong><del>₹4,999</del><span>50% off</span></div>
+          <button class="add-btn">Add to cart</button>
+        </article>
+        <article class="product" data-category="sports" data-name="yoga mat fitness exercise">
+          <div class="product-visual visual-yoga"><div class="yoga-shape"></div></div>
+          <p class="product-category">Sports</p><h3>Premium Yoga Mat</h3>
+          <p class="rating">4.5 ★ <span>• 720 ratings</span></p>
+          <div class="price"><strong>₹699</strong><del>₹1,499</del><span>53% off</span></div>
+          <button class="add-btn">Add to cart</button>
+        </article>
+      </div>
+      <p id="emptyState" class="empty-state" hidden>No products match your search.</p>
+    </section>
+
+    <section class="lb-panel">
+      <div class="lb-panel-head">
+        <div>
+          <p class="eyebrow dark">AWS LOAD BALANCER LAB</p>
+          <h2>Which server handled this request?</h2>
+        </div>
+        <button id="refreshServer" class="refresh-btn" type="button">Check server again</button>
+      </div>
+      <p class="lb-description">This information is generated separately on each EC2 instance. Requests are sent through the Application Load Balancer, so the responding server may change.</p>
+      <div class="server-details" id="serverDetails">
+        <div class="server-field"><span>Hostname</span><strong id="hostname">Loading…</strong></div>
+        <div class="server-field"><span>Private IP</span><strong id="privateIp">Loading…</strong></div>
+        <div class="server-field"><span>Instance ID</span><strong id="instanceId">Loading…</strong></div>
+        <div class="server-field"><span>Last checked</span><strong id="checkedAt">—</strong></div>
+      </div>
+      <div class="server-status"><span class="status-dot"></span><span id="serverStatus">Fetching server identity…</span></div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>ShopKart</strong><span>Educational marketplace UI for an AWS ALB lab. Not affiliated with Flipkart.</span></div>
+    <span>Built for cloud learning</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
