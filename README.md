@@ -101,9 +101,6 @@ The test verifies that:
 ### Traffic Distribution
 ![Traffic Distribution](screenshots/05-traffic-distribution.png)
 
-### Fault Tolerance
-![Fault Tolerance](screenshots/06-fault-tolerance.png)
-
 ## Deployment
 
 ### 1. Launch EC2 Instances
