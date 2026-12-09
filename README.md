@@ -12,9 +12,42 @@ This project was implemented as a hands-on Cloud Computing and DevOps learning p
 
 ## Architecture
 
-**User → Application Load Balancer → Target Group → Auto Scaling Group → EC2 Instances**
+The project uses an AWS-based architecture to deploy and manage a highly available web application.
 
-Additional AWS services support storage, database connectivity, monitoring, notifications, and auditing.
+```text
+                         Internet
+                            |
+                            v
+                Application Load Balancer
+                            |
+                            v
+                      Target Group
+                            |
+                            v
+                  Auto Scaling Group
+                            |
+                 +----------+----------+
+                 |                     |
+                 v                     v
+              EC2 Instance         EC2 Instance
+                 |                     |
+                 +----------+----------+
+                            |
+                            v
+                     Amazon RDS
+                       (MySQL)
+
+
+       Supporting AWS Services:
+
+       Amazon S3 + Cross-Region Replication
+       Amazon CloudWatch + Amazon SNS
+       AWS CloudTrail
+       Launch Templates
+       Security Groups
+```
+
+The application infrastructure uses the AWS Default VPC and its subnets. Supporting services provide database management, object storage, monitoring, notifications, and auditing.
 
 ### AWS Services Used
 
@@ -44,7 +77,7 @@ Additional AWS services support storage, database connectivity, monitoring, noti
 - EC2 provisioning through Launch Templates.
 - Auto Scaling Group configuration.
 - MySQL database hosted on Amazon RDS.
-- Private database connectivity through security groups.
+- Restricted database connectivity through security groups.
 - Amazon S3 bucket versioning.
 - Cross-Region Replication between S3 buckets.
 - CloudWatch monitoring and alarms.
@@ -198,6 +231,8 @@ The trail delivers audit logs to an S3 bucket, providing visibility into AWS res
 
 ## Screenshots
 
+The following screenshots demonstrate the deployed application and core AWS infrastructure.
+
 ### Marketplace Website
 
 ![Marketplace Homepage](screenshots/01-marketplace-homepage.png)
@@ -218,7 +253,33 @@ The trail delivers audit logs to an S3 bucket, providing visibility into AWS res
 
 ![Traffic Distribution](screenshots/05-traffic-distribution.png)
 
-Additional screenshots for RDS, S3 replication, CloudWatch, SNS, CloudTrail, and Auto Scaling can be added to the `screenshots/` directory.
+### Auto Scaling Group
+
+![Auto Scaling Group](screenshots/06-auto-scaling-group.png)
+
+### Launch Template
+
+![Launch Template](screenshots/07-launch-template.png)
+
+### RDS MySQL Database
+
+![RDS MySQL Database](screenshots/08-rds-mysql-database.png)
+
+### S3 Buckets
+
+![S3 Buckets](screenshots/10-s3-buckets.png)
+
+### S3 Cross-Region Replication
+
+![S3 Cross-Region Replication](screenshots/11-s3-cross-region-replication.png)
+
+### CloudWatch Dashboard
+
+![CloudWatch Dashboard](screenshots/12-cloudwatch-dashboard.png)
+
+### Architecture Diagram
+
+![AWS Architecture](screenshots/architecture.png)
 
 ## Technologies
 
@@ -257,7 +318,15 @@ Additional screenshots for RDS, S3 replication, CloudWatch, SNS, CloudTrail, and
 
 AWS resources may incur charges depending on the service, Region, account eligibility, and usage.
 
-The project uses several potentially billable services, including EC2, Application Load Balancer, RDS, S3, and CloudWatch.
+The project uses potentially billable services, including EC2, Application Load Balancer, RDS, S3, and CloudWatch.
+
+Cost management considerations:
+
+- Monitor AWS billing and usage regularly.
+- Stop EC2 instances when they are not required.
+- Delete unused Load Balancers and RDS instances.
+- Review S3 storage and replication costs.
+- Remove unused resources after project demonstrations.
 
 Resources should be stopped or deleted when they are no longer required to avoid unnecessary charges.
 
