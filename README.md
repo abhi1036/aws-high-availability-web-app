@@ -1,193 +1,265 @@
-# AWS High Availability Web Application Using Application Load Balancer
+# AWS High Availability Web Application on AWS
 
 ## Overview
 
-This project demonstrates a highly available web application deployed on AWS using two EC2 instances behind an Application Load Balancer (ALB).
+This project demonstrates the deployment of a highly available and scalable web application using Amazon Web Services (AWS).
 
-The same marketplace frontend is hosted on both EC2 instances using Apache HTTP Server. The ALB distributes incoming HTTP requests across healthy instances and performs health checks to monitor backend availability.
+The infrastructure uses an Application Load Balancer (ALB) to distribute incoming HTTP traffic across EC2 instances managed by an Auto Scaling Group. Apache HTTP Server hosts the marketplace frontend, while Amazon RDS for MySQL provides managed relational database services.
 
-The project demonstrates load balancing, health monitoring, traffic distribution, and fault tolerance through hands-on AWS implementation.
+The project also integrates Amazon S3 for object storage and Cross-Region Replication, CloudWatch for monitoring, SNS for notifications, and CloudTrail for auditing AWS account activity.
+
+This project was implemented as a hands-on Cloud Computing and DevOps learning project.
 
 ## Architecture
 
-**User → Application Load Balancer → Target Group → EC2 Instance 1 / EC2 Instance 2**
+**User → Application Load Balancer → Target Group → Auto Scaling Group → EC2 Instances**
+
+Additional AWS services support storage, database connectivity, monitoring, notifications, and auditing.
 
 ### AWS Services Used
 
-- Amazon EC2 – Hosts the web application on two instances.
-- Application Load Balancer – Distributes incoming traffic across instances.
-- Target Group – Registers instances and manages health checks.
-- Security Groups – Control inbound and outbound network traffic.
-- Apache HTTP Server – Serves the static website.
-- AWS Instance Metadata Service (IMDSv2) – Retrieves instance metadata for backend identification.
+| AWS Service | Purpose |
+|---|---|
+| Amazon VPC | Networking using the AWS Default VPC |
+| Amazon EC2 | Hosts the Apache web application |
+| Launch Templates | Defines EC2 instance configurations |
+| Auto Scaling Group | Manages EC2 instance capacity |
+| Application Load Balancer | Distributes incoming HTTP traffic |
+| Target Groups | Registers EC2 instances and performs health checks |
+| Security Groups | Controls network access |
+| Amazon RDS (MySQL) | Managed relational database |
+| Amazon S3 | Object storage |
+| S3 Versioning | Maintains multiple versions of objects |
+| S3 Cross-Region Replication | Replicates objects to another AWS Region |
+| Amazon CloudWatch | Infrastructure monitoring and alarms |
+| CloudWatch Dashboard | Visualizes monitoring metrics |
+| Amazon SNS | Sends monitoring notifications |
+| AWS CloudTrail | Records AWS account activity and API events |
 
-## Project Architecture
+## Project Features
 
-Two EC2 instances run identical copies of the marketplace website.
-
-The Application Load Balancer receives HTTP requests and forwards them to registered, healthy targets. If an instance becomes unhealthy, the ALB stops routing traffic to that instance and continues forwarding requests to healthy targets.
-
-## Features
-
-- Two EC2 web servers
-- Identical website deployment across instances
-- Application Load Balancer
-- Target Group health checks
-- HTTP traffic distribution
-- Backend identification using hostname, private IP and instance ID
-- Fault-tolerance testing
-- Instance recovery testing
-- Responsive marketplace frontend
+- High-availability web application architecture.
+- Apache web server deployment on Amazon EC2.
+- Application Load Balancer with Target Group health checks.
+- EC2 provisioning through Launch Templates.
+- Auto Scaling Group configuration.
+- MySQL database hosted on Amazon RDS.
+- Private database connectivity through security groups.
+- Amazon S3 bucket versioning.
+- Cross-Region Replication between S3 buckets.
+- CloudWatch monitoring and alarms.
+- CloudWatch dashboard for infrastructure visibility.
+- SNS email notification configuration.
+- CloudTrail auditing and event logging.
 
 ## Infrastructure Configuration
 
 | Component | Configuration |
 |---|---|
-| Region | Asia Pacific (Sydney) – ap-southeast-2 |
-| Compute | 2 Amazon EC2 instances |
-| Web server | Apache HTTP Server |
-| Load balancer | Application Load Balancer |
+| AWS Region | Asia Pacific (Sydney) – `ap-southeast-2` |
+| Networking | AWS Default VPC |
+| Compute | Amazon EC2 |
+| Operating System | Amazon Linux 2023 |
+| Web Server | Apache HTTP Server |
+| Instance Provisioning | Launch Template |
+| Scaling | Auto Scaling Group |
+| Load Balancer | Application Load Balancer |
 | Listener | HTTP – Port 80 |
 | Target Group | HTTP – Port 80 |
-| Health check path | `/index.html` |
-| Website | Static marketplace frontend |
+| Database | Amazon RDS for MySQL |
+| Storage | Amazon S3 |
+| Replication | S3 Cross-Region Replication |
+| Monitoring | Amazon CloudWatch |
+| Notifications | Amazon SNS |
+| Auditing | AWS CloudTrail |
 
-## Traffic Distribution
+## Application Load Balancing
 
-The ALB forwards incoming requests to healthy registered instances.
+The Application Load Balancer receives incoming HTTP requests and forwards them to healthy EC2 instances registered in the Target Group.
 
-To verify traffic distribution, backend metadata is exposed through a `server-info.json` endpoint.
+Target Group health checks monitor the availability of backend instances.
 
-Example response:
+When an instance becomes unhealthy, the load balancer stops routing traffic to that target while healthy targets remain available.
 
-```json
-{
-  "hostname": "ip-172-31-37-49",
-  "private_ip": "172.31.37.49",
-  "instance_id": "i-0bc84df76aeb6ad33"
-}
-```
+## Auto Scaling
 
-By sending multiple requests through the ALB, responses can be observed coming from different EC2 instances.
+An Auto Scaling Group manages EC2 instances using a predefined Launch Template.
 
-The ALB does not guarantee strict round-robin alternation for every request.
+The Launch Template contains the instance configuration, including:
 
-## Fault Tolerance
+- Amazon Machine Image (AMI)
+- Instance type
+- Key pair
+- Security group
+- Storage configuration
+- User Data script for Apache installation
 
-Fault tolerance was tested by stopping one EC2 instance while keeping the other running.
+The Auto Scaling Group manages the desired EC2 capacity and supports instance replacement and scaling according to its configured policies.
 
-The test verifies that:
+## Database Integration
 
-1. The stopped instance becomes unhealthy/unavailable.
-2. The ALB stops routing traffic to the unavailable target.
-3. The website remains accessible through the remaining healthy instance.
-4. The stopped instance is restarted.
-5. The instance returns to a healthy state in the Target Group.
+Amazon RDS for MySQL is used as the managed relational database service.
+
+The database is configured with:
+
+- MySQL database engine.
+- DB subnet group using the Default VPC subnets.
+- Public accessibility disabled.
+- Dedicated RDS security group.
+- MySQL port 3306 access restricted to the EC2 security group.
+
+The EC2 environment connects to the RDS database through the private network.
+
+## Amazon S3 Storage and Replication
+
+Amazon S3 provides object storage for the project.
+
+The storage configuration includes:
+
+- Source S3 bucket.
+- Destination S3 bucket in another AWS Region.
+- Bucket versioning.
+- Cross-Region Replication (CRR).
+- IAM role for replication permissions.
+
+New eligible objects uploaded to the source bucket are replicated to the destination bucket according to the configured replication rule.
+
+## Monitoring and Notifications
+
+### Amazon CloudWatch
+
+CloudWatch is used to monitor AWS infrastructure.
+
+Configured components include:
+
+- EC2 CPU utilization alarms.
+- CloudWatch monitoring dashboard.
+- Infrastructure metric visualization.
+
+### Amazon SNS
+
+Amazon SNS is integrated with CloudWatch alarm notifications to deliver alerts to subscribed email endpoints.
+
+### AWS CloudTrail
+
+CloudTrail is configured to record AWS account management events.
+
+The trail delivers audit logs to an S3 bucket, providing visibility into AWS resource and account activity.
+
+## Deployment Workflow
+
+### 1. Networking and Security
+
+- Selected the AWS Default VPC.
+- Verified default subnets across Availability Zones.
+- Created dedicated security groups for ALB, EC2, and RDS.
+
+### 2. EC2 and Apache Deployment
+
+- Created an EC2 key pair.
+- Created a Launch Template.
+- Configured Amazon Linux 2023.
+- Used User Data to install and start Apache.
+- Launched and verified the EC2 web server.
+
+### 3. Load Balancing
+
+- Created an HTTP Target Group.
+- Configured health checks.
+- Created an internet-facing Application Load Balancer.
+- Connected the ALB listener to the Target Group.
+
+### 4. Auto Scaling
+
+- Created an Auto Scaling Group.
+- Connected it to the Launch Template.
+- Configured the selected subnets and scaling capacity.
+
+### 5. Database
+
+- Created an RDS DB subnet group.
+- Provisioned a MySQL database.
+- Configured database security-group access.
+- Connected from the EC2 environment.
+
+### 6. Storage
+
+- Created source and destination S3 buckets.
+- Enabled bucket versioning.
+- Configured Cross-Region Replication.
+- Verified object replication.
+
+### 7. Monitoring and Auditing
+
+- Configured CloudWatch alarms.
+- Created a CloudWatch dashboard.
+- Configured SNS notifications.
+- Created and verified a CloudTrail trail.
 
 ## Screenshots
 
 ### Marketplace Website
+
 ![Marketplace Homepage](screenshots/01-marketplace-homepage.png)
 
 ### Application Load Balancer
+
 ![Application Load Balancer](screenshots/02-application-load-balancer.png)
 
 ### Target Group Health
+
 ![Healthy Targets](screenshots/03-target-group-healthy.png)
 
 ### EC2 Instances
+
 ![EC2 Instances](screenshots/04-ec2-instances.png)
 
 ### Traffic Distribution
+
 ![Traffic Distribution](screenshots/05-traffic-distribution.png)
 
-## Deployment
-
-### 1. Launch EC2 Instances
-
-Launch two EC2 instances in the same VPC, preferably across different Availability Zones.
-
-Configure security groups to allow:
-
-- HTTP (Port 80)
-- SSH (Port 22) or EC2 Instance Connect access as appropriate
-
-### 2. Install Apache
-
-On both instances:
-
-```bash
-sudo dnf install httpd -y
-sudo systemctl enable httpd
-sudo systemctl start httpd
-```
-
-### 3. Deploy Website
-
-Copy the website files to the Apache document root:
-
-```bash
-/var/www/html/
-```
-
-Deploy identical files on both instances.
-
-### 4. Configure Target Group
-
-Create an HTTP target group:
-
-- Protocol: HTTP
-- Port: 80
-- Health check path: `/index.html`
-
-Register both EC2 instances.
-
-### 5. Create Application Load Balancer
-
-Create an internet-facing Application Load Balancer.
-
-Configure:
-
-- Listener: HTTP Port 80
-- Default action: Forward to the target group
-- Availability Zones: Select the appropriate public subnets
-
-### 6. Test
-
-Open the ALB DNS name in a browser.
-
-Send multiple requests and verify that responses originate from both EC2 instances.
+Additional screenshots for RDS, S3 replication, CloudWatch, SNS, CloudTrail, and Auto Scaling can be added to the `screenshots/` directory.
 
 ## Technologies
 
 - Amazon Web Services (AWS)
-- EC2
-- Application Load Balancer (ALB)
-- Target Groups
+- Amazon EC2
+- Application Load Balancer
+- Auto Scaling Groups
+- Launch Templates
+- Amazon RDS for MySQL
+- Amazon S3
+- S3 Cross-Region Replication
+- Amazon CloudWatch
+- Amazon SNS
+- AWS CloudTrail
+- Amazon Linux
 - Apache HTTP Server
-- Linux
-- HTML
-- CSS
-- JavaScript
-- HTTP
+- Linux and SSH
+- HTML, CSS, and JavaScript
 - Networking and Security Groups
 
 ## Learning Outcomes
 
-- Understanding AWS load balancing
-- Deploying web applications on EC2
-- Configuring target groups and health checks
-- Understanding backend traffic distribution
-- Testing application availability
-- Implementing basic fault-tolerance scenarios
-- Working with Linux server administration
-- Understanding cloud networking fundamentals
+- Understanding AWS networking and infrastructure.
+- Deploying web applications on EC2.
+- Configuring Application Load Balancers and Target Groups.
+- Automating EC2 provisioning through Launch Templates.
+- Implementing Auto Scaling.
+- Connecting EC2 instances to managed RDS databases.
+- Configuring S3 versioning and Cross-Region Replication.
+- Monitoring infrastructure using CloudWatch.
+- Configuring SNS-based notifications.
+- Auditing AWS account activity using CloudTrail.
+- Understanding cloud security and cost management.
 
 ## Cost Management
 
-AWS resources used in this project may incur charges depending on account eligibility, region, resource type, and usage.
+AWS resources may incur charges depending on the service, Region, account eligibility, and usage.
 
-Resources should be stopped or deleted when they are no longer required.
+The project uses several potentially billable services, including EC2, Application Load Balancer, RDS, S3, and CloudWatch.
+
+Resources should be stopped or deleted when they are no longer required to avoid unnecessary charges.
 
 ## Author
 
@@ -195,4 +267,4 @@ Resources should be stopped or deleted when they are no longer required.
 
 GitHub: [abhi1036](https://github.com/abhi1036)
 
-This project was built as a hands-on AWS and cloud infrastructure learning project.
+This project was built as a hands-on AWS Cloud Computing and DevOps learning project.
